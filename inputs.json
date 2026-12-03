@@ -1,0 +1,129 @@
+{
+  "topology": [
+    {
+      "at": 0,
+      "unit": "m1",
+      "line": "common"
+    },
+    {
+      "at": 20,
+      "unit": "m1",
+      "line": "west"
+    },
+    {
+      "at": 0,
+      "unit": "m2",
+      "line": "east"
+    }
+  ],
+  "meters": [
+    {
+      "unit": "m1",
+      "id": "m-1",
+      "boot": "old",
+      "at": 9,
+      "total": 210
+    },
+    {
+      "unit": "m2",
+      "id": "m-2",
+      "boot": "new",
+      "at": 16,
+      "directional": {
+        "in": 32,
+        "return": 7
+      }
+    },
+    {
+      "unit": "m1",
+      "id": "m-3",
+      "boot": "new",
+      "at": 24,
+      "total": 15
+    },
+    {
+      "unit": "m1",
+      "id": "m-4",
+      "boot": "old",
+      "at": 18,
+      "total": 250
+    }
+  ],
+  "jobs": [
+    {
+      "id": "A1",
+      "line": "west",
+      "start": 8,
+      "end": 24
+    },
+    {
+      "id": "B1",
+      "line": "east",
+      "start": 11,
+      "end": 26
+    }
+  ],
+  "allocation": [
+    {
+      "id": "cert1",
+      "kind": "confirmed",
+      "job": "A1",
+      "source": "grid-green",
+      "window": [
+        12,
+        21
+      ],
+      "qty": 10
+    },
+    {
+      "id": "ask1",
+      "kind": "request",
+      "job": "B1",
+      "source": "grid-green",
+      "window": [
+        12,
+        21
+      ],
+      "qty": 8
+    }
+  ],
+  "accounts": [
+    {
+      "id": "s1",
+      "job": "A1",
+      "kind": "delivered",
+      "energyRange": [
+        20,
+        25
+      ],
+      "recorded": "m-1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "env-16",
+      "kind": "switch-time",
+      "unit": "m1",
+      "newAt": 22
+    }
+  ],
+  "claims": [
+    {
+      "id": "crA",
+      "kind": "energy-scope",
+      "job": "A1",
+      "requiresSource": false
+    },
+    {
+      "id": "crB",
+      "kind": "recheck",
+      "job": "B1",
+      "requiresSource": true,
+      "source": "grid-green",
+      "span": [
+        12,
+        21
+      ]
+    }
+  ]
+}
